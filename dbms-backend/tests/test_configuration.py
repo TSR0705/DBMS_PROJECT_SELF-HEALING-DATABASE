@@ -60,8 +60,8 @@ def test_cors_enabled():
 
 def test_app_routes_registered():
     """Test that all expected routes are registered"""
-    routes = [route.path for route in app.routes]
-    
+    routes = set(app.openapi().get("paths", {}).keys())
+
     expected_routes = [
         '/',
         '/health/',
@@ -73,7 +73,7 @@ def test_app_routes_registered():
         '/admin-reviews/',
         '/learning/',
     ]
-    
+
     for route in expected_routes:
         assert route in routes, f"Route {route} not registered"
 
