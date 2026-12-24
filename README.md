@@ -174,6 +174,40 @@ graph TD
 
 ---
 
+## Quick Start
+
+**Prerequisites:** Python 3.10+, Node.js 18+, MySQL 8.0+, and Git.
+
+1. **Initialize the Database (MySQL 8.0+):**
+   ```sql
+   CREATE DATABASE dbms_self_healing;
+   ```
+   ```bash
+   mysql -u root -p dbms_self_healing < dbms_self_healing.sql
+   ```
+
+2. **Start the Backend API (FastAPI):**
+   ```bash
+   cd dbms-backend
+   python -m venv venv
+   source venv/bin/activate  # Windows: venv\Scripts\activate
+   pip install fastapi uvicorn mysql-connector-python sqlalchemy pydantic
+   python -m uvicorn app.main:app --host 0.0.0.0 --port 8002 --reload
+   ```
+   Verify at `http://localhost:8002/health/database`.
+
+3. **Start the Frontend Dashboard (Next.js):**
+   ```bash
+   cd dbms-self-healing-ui
+   npm install
+   npm run dev
+   ```
+   Open `http://localhost:3000/dashboard/overview`.
+
+See the full [Setup & Installation Guide](./docs/Setup_Guide.md) for environment configuration and anomaly simulation details.
+
+---
+
 ## 🛠️ Tech Stack
 
 *   **Frontend**: Next.js 14, Tailwind CSS, Recharts, Lucide Icons.
